@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CM Automates — Never Miss A Lead Again</title>
+  <title>CM Automates — AI Automation For Service Businesses</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -351,7 +351,7 @@
     /* ── HOW IT WORKS ─────────────────── */
     #how { background: var(--black-2); }
     .steps {
-      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
       align-items: start;
     }
     .step { text-align: center; padding: 0 12px; }
@@ -413,6 +413,40 @@
     .btn-audit svg {
       width: 18px; height: 18px; stroke: currentColor; fill: none;
       stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ── RESULTS / CASE STUDIES ───────── */
+    #results { background: var(--black); }
+    .result-frame {
+      position: relative; max-width: 700px; margin: 0 auto;
+      background: var(--black-3); border: 1px solid var(--blue-border);
+      border-radius: var(--radius-lg); padding: 48px 40px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;
+      overflow: hidden;
+    }
+    .result-frame::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(0,102,255,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .result-icon {
+      position: relative; z-index: 1;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--blue-dim); border: 1px solid var(--blue-border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .result-icon svg {
+      width: 26px; height: 26px; stroke: var(--blue-glow);
+      fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .result-text {
+      position: relative; z-index: 1;
+      font-size: 0.97rem; color: var(--gray-2); line-height: 1.7; max-width: 440px;
+    }
+    .result-label {
+      position: relative; z-index: 1;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gray);
     }
 
     /* ── WHY CM ───────────────────────── */
@@ -557,6 +591,7 @@
     <img src="logo-cmautomates-nav.png" alt="CM Automates" style="height:52px;">
   </a>
   <div class="nav-right">
+    <a href="workflows.html" class="nav-ig" style="color:var(--white);">Workflows</a>
     <a href="https://instagram.com/cmautomates" target="_blank" rel="noopener" class="nav-ig">@cmautomates</a>
     <a href="#contact" class="btn-nav">Get In Touch</a>
   </div>
@@ -574,10 +609,10 @@
   </div>
   <div class="hero-content">
     <div class="hero-eyebrow">AI Automation for Service Businesses</div>
-    <h1>Never Miss A<br><em>Lead Again</em></h1>
-    <p class="hero-sub">AI automation systems built for service businesses — so you never lose a job to a slow response again.</p>
+    <h1>Your Business,<br><em>Automated</em></h1>
+    <p class="hero-sub">AI automation systems built specifically for service businesses — so the busywork runs itself while you run the job.</p>
     <div class="hero-btns">
-      <a href="#solution" class="btn-ghost">See How It Works</a>
+      <a href="workflows.html" class="btn-ghost">See Our Workflows</a>
       <a href="#contact" class="btn-primary">Get In Touch</a>
     </div>
   </div>
@@ -596,81 +631,50 @@
       <div class="prob-icon">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-      <p>"A customer fills out your form at 9pm. You don't see it until morning. They already booked someone else."</p>
+      <p>"A customer fills out your form at 9pm. Nobody sees it until morning — they've already booked someone else."</p>
     </div>
     <div class="prob-card reveal d3">
       <div class="prob-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.93 3.42 2 2 0 0 1 3.89 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91"/>
-          <line x1="1" y1="1" x2="23" y2="23"/>
-        </svg>
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
       </div>
-      <p>"You're out on a job. Leads come in. Nobody replies. The customer moves on before you get back to them."</p>
+      <p>"A job gets marked complete, but nobody checks whether it ever got invoiced — until the money's already been missing for a month."</p>
     </div>
     <div class="prob-card reveal d4">
       <div class="prob-icon">
-        <svg viewBox="0 0 24 24">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6"  y1="20" x2="6"  y2="14"/>
-        </svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/><path d="M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
       </div>
-      <p>"You have no idea how many leads your contact form is losing every single week."</p>
+      <p>"You don't actually know if a timesheet matches where the van really was all day."</p>
     </div>
   </div>
 </section>
 
-<!-- SOLUTION -->
+<!-- WHAT WE AUTOMATE -->
 <section id="solution">
-  <span class="s-label reveal">002 / What We Build</span>
-  <h2 class="s-title reveal d1">What We Build</h2>
-  <p class="sol-intro reveal d2">Every system is custom-built for your business. Here's a live example of what we've already deployed:</p>
-  <div class="sol-card reveal d3">
-    <span class="sol-tag">Example System — Inbound Lead Capture</span>
-    <h3>Never lose a lead while you're out on a job</h3>
-    <p class="sol-desc">Your contact form submits → the customer gets an instant confirmation → you get notified with full lead details and an AI urgency rating.</p>
-
-    <div class="pipeline">
-      <div class="pipe-node">
-        <span class="pipe-icon">📋</span>
-        <span class="pipe-label">Form<br>Submit</span>
-      </div>
-      <div class="pipe-arr">
-        <svg viewBox="0 0 24 14"><line x1="0" y1="7" x2="20" y2="7" stroke="#0066FF" stroke-width="1.6"/><polyline points="14,2 20,7 14,12" stroke="#0066FF" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="pipe-node">
-        <span class="pipe-icon">✉️</span>
-        <span class="pipe-label">Customer<br>Confirmation</span>
-      </div>
-      <div class="pipe-arr">
-        <svg viewBox="0 0 24 14"><line x1="0" y1="7" x2="20" y2="7" stroke="#0066FF" stroke-width="1.6"/><polyline points="14,2 20,7 14,12" stroke="#0066FF" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="pipe-node">
-        <span class="pipe-icon">🔔</span>
-        <span class="pipe-label">Owner Alert +<br>AI Rating</span>
-      </div>
-    </div>
-
-    <div class="sol-bullets">
-      <div class="bullet"><span class="bcheck">✓</span> Instant reply to every lead</div>
-      <div class="bullet"><span class="bcheck">✓</span> Owner gets notified automatically</div>
-
-      <div class="bullet"><span class="bcheck">✓</span> Runs 24/7 while you're on the job</div>
-    </div>
-
-    <p class="sol-note">We build systems like this for HVAC, trades, landscaping, and any service business that depends on fast lead response.</p>
+  <span class="s-label reveal">002 / What We Automate</span>
+  <h2 class="s-title reveal d1">What We Automate</h2>
+  <p class="sol-intro reveal d2">Every business runs differently. Instead of one-size-fits-all software, we build around the exact gaps costing you time or money — from slow lead response to unverified hours to missed invoices.</p>
+  <div class="why-grid">
+    <a href="workflows.html#catalog" class="why-card reveal d3" style="display:block;text-decoration:none;color:inherit;">
+      <span class="why-stat" style="font-size:clamp(1.25rem,2.2vw,1.6rem);">Instant Lead Response</span>
+      <p>Form submits → the customer gets an instant confirmation → you get notified with an AI urgency rating. <span style="color:var(--blue-glow);">Learn more →</span></p>
+    </a>
+    <a href="workflows.html#catalog" class="why-card reveal d4" style="display:block;text-decoration:none;color:inherit;">
+      <span class="why-stat" style="font-size:clamp(1.25rem,2.2vw,1.6rem);">Verified Hours & Billing</span>
+      <p>Technician hours are cross-checked against van GPS, and every completed job is checked against invoicing. <span style="color:var(--blue-glow);">Learn more →</span></p>
+    </a>
   </div>
+  <a href="workflows.html" class="btn-primary reveal d5" style="margin-top:32px;">View All Workflows &amp; Pricing</a>
 </section>
 
-<!-- HOW IT WORKS -->
+<!-- OUR PROCESS -->
 <section id="how">
-  <span class="s-label reveal">003 / The Process</span>
-  <h2 class="s-title reveal d1">How It Works</h2>
+  <span class="s-label reveal">003 / Our Process</span>
+  <h2 class="s-title reveal d1">How An Engagement Works</h2>
   <div class="steps">
     <div class="step reveal d2">
       <div class="step-num">1</div>
       <h3>Discover</h3>
-      <p>We learn your business and identify exactly where leads are slipping through the cracks.</p>
+      <p>We learn your business and find exactly where time or money is slipping through the cracks.</p>
     </div>
     <div class="step-conn reveal d3">
       <svg viewBox="0 0 44 14" fill="none">
@@ -681,7 +685,7 @@
     <div class="step reveal d3">
       <div class="step-num">2</div>
       <h3>Build</h3>
-      <p>We build a custom automation system tailored to your specific contact form and workflow.</p>
+      <p>We build the exact workflow that closes that gap — tailored to your tools, your policies, your numbers.</p>
     </div>
     <div class="step-conn reveal d4">
       <svg viewBox="0 0 44 14" fill="none">
@@ -691,9 +695,59 @@
     </div>
     <div class="step reveal d4">
       <div class="step-num">3</div>
-      <h3>Run</h3>
-      <p>Your system runs 24/7 in the background — you just do your job. Every lead handled automatically.</p>
+      <h3>Launch</h3>
+      <p>Your workflow goes live and runs in the background. You keep running the job; it keeps watching for what matters.</p>
     </div>
+    <div class="step-conn reveal d5">
+      <svg viewBox="0 0 44 14" fill="none">
+        <line x1="0" y1="7" x2="40" y2="7" stroke="#0066FF" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.5"/>
+        <polyline points="34,2 40,7 34,12" stroke="#0066FF" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="step reveal d5">
+      <div class="step-num">4</div>
+      <h3>Support</h3>
+      <p>An optional monthly retainer keeps it tuned as your business changes — skip it anytime, nothing stops working if you do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CM AUTOMATION / ABOUT -->
+<section id="why">
+  <span class="s-label reveal">004 / Why Us</span>
+  <h2 class="s-title reveal d1">Why Work With Us</h2>
+  <p class="sol-intro reveal d2">I'm Corey — I build these systems myself, one business at a time. No account managers, no outsourced dev team, no templated software pretending to understand your business.</p>
+  <div class="why-grid">
+    <div class="why-card reveal d3">
+      <span class="why-stat" id="counter247">24/7</span>
+      <p>Your system never sleeps. Leads get responded to at 2am or 2pm, automatically.</p>
+    </div>
+    <div class="why-card reveal d4">
+      <span class="why-stat">Personal</span>
+      <p>You work directly with the builder — not an agency, not a ticket queue, not an AI chatbot.</p>
+    </div>
+    <div class="why-card reveal d5">
+      <span class="why-stat">Custom</span>
+      <p>Built for your business specifically. No templates, no plug-and-play software that half-works.</p>
+    </div>
+    <div class="why-card reveal d6">
+      <span class="why-stat">Free</span>
+      <p>Founding clients get their first workflow built free in exchange for a testimonial — see our Workflows page for standard pricing after that.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES / RESULTS -->
+<section id="results">
+  <span class="s-label reveal">005 / Results</span>
+  <h2 class="s-title reveal d1">Case Studies</h2>
+  <div class="result-frame reveal d2">
+    <div class="result-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 3 5-8"/></svg>
+    </div>
+    <p class="result-text">Our first founding clients are live right now. Real results will be posted here as they come in.</p>
+    <span class="result-label">Case studies coming soon</span>
+    <a href="workflows.html#request" class="btn-ghost" style="margin-top:8px;">Become a Founding Client</a>
   </div>
 </section>
 
@@ -710,37 +764,13 @@
   </div>
 </section>
 
-<!-- WHY CM AUTOMATION -->
-<section id="why">
-  <span class="s-label reveal">004 / Why Us</span>
-  <h2 class="s-title reveal d1">Why Work With Us</h2>
-  <div class="why-grid">
-    <div class="why-card reveal d2">
-      <span class="why-stat" id="counter247">24/7</span>
-      <p>Your system never sleeps. Leads get responded to at 2am or 2pm, automatically.</p>
-    </div>
-    <div class="why-card reveal d3">
-      <span class="why-stat">Personal</span>
-      <p>You work directly with the builder — not an agency, not a ticket queue, not an AI chatbot.</p>
-    </div>
-    <div class="why-card reveal d4">
-      <span class="why-stat">Custom</span>
-      <p>Built for your business specifically. No templates, no plug-and-play software that half-works.</p>
-    </div>
-    <div class="why-card reveal d5">
-      <span class="why-stat">Free</span>
-      <p>First setup is completely free in exchange for a testimonial once you see results.</p>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-grid">
     <div class="contact-left">
-      <span class="s-label reveal">005 / Get In Touch</span>
-      <h2 class="reveal d1">Ready To Stop<br>Losing Leads?</h2>
-      <p class="contact-sub reveal d2">We're currently setting up systems free for service businesses in exchange for a testimonial. Reach out and let's talk about what's slipping through for you.</p>
+      <span class="s-label reveal">006 / Get In Touch</span>
+      <h2 class="reveal d1">Ready To Automate<br>The Busywork?</h2>
+      <p class="contact-sub reveal d2">We're currently setting up workflows free for founding service businesses in exchange for a testimonial. Reach out and let's talk about what's slipping through for you.</p>
       <div class="c-links reveal d3">
         <a href="https://instagram.com/cmautomates" target="_blank" rel="noopener" class="c-link">
           <span class="c-link-icon">
