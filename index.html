@@ -57,6 +57,7 @@
     .nav-logo {
       display: flex; align-items: center; gap: 12px; text-decoration: none;
     }
+    .nav-logo-img { height: 52px; }
     .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
     .nav-cm {
       font-family: 'Rajdhani', sans-serif; font-weight: 700;
@@ -88,6 +89,41 @@
       transform: translateY(-1px);
     }
     .btn-nav:active { transform: none; }
+    .nav-tabs { display: flex; align-items: center; gap: 28px; }
+    .nav-tab {
+      position: relative; color: var(--gray); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.03em;
+      padding: 4px 2px; transition: color 0.2s;
+    }
+    .nav-tab::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+      background: var(--blue); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s;
+    }
+    .nav-tab:hover, .nav-tab.active { color: var(--white); }
+    .nav-tab:hover::after, .nav-tab.active::after { transform: scaleX(1); }
+    .nav-toggle {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 32px; height: 32px; background: none; border: none; cursor: pointer;
+      padding: 0;
+    }
+    .nav-toggle span {
+      display: block; width: 100%; height: 2px; background: var(--white);
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 900px) {
+      .nav-tabs {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; gap: 18px;
+        padding: 24px max(24px,5vw); background: var(--black-2);
+        border-bottom: 1px solid var(--blue-border);
+      }
+      .nav-tabs.open { display: flex; }
+      .nav-toggle { display: flex; }
+    }
 
     /* ── HERO ─────────────────────────── */
     .hero {
@@ -580,6 +616,9 @@
     @media (max-width: 480px) {
       .hero-btns { flex-direction: column; align-items: center; }
       .btn-primary, .btn-ghost { width: 100%; max-width: 300px; justify-content: center; }
+      .nav-logo-img { height: 38px; }
+      .nav-right { gap: 12px; }
+      .btn-nav { padding: 8px 16px; font-size: 0.78rem; }
     }
   </style>
 </head>
@@ -588,10 +627,18 @@
 <!-- NAV -->
 <nav>
   <a href="#home" class="nav-logo">
-    <img src="logo-cmautomates-nav.png" alt="CM Automates" style="height:52px;">
+    <img src="logo-cmautomates-nav.png?v=2" alt="CM Automates" class="nav-logo-img">
   </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-tabs" id="navTabs">
+    <a href="#solution" class="nav-tab" data-section="solution">Services</a>
+    <a href="#how" class="nav-tab" data-section="how">Process</a>
+    <a href="#why" class="nav-tab" data-section="why">Why Us</a>
+    <a href="/workflows/" class="nav-tab">Workflows</a>
+  </div>
   <div class="nav-right">
-    <a href="/workflows/" class="nav-ig" style="color:var(--white);">Workflows</a>
     <a href="https://instagram.com/cmautomates" target="_blank" rel="noopener" class="nav-ig">@cmautomates</a>
     <a href="#contact" class="btn-nav">Get In Touch</a>
   </div>
@@ -707,7 +754,7 @@
     <div class="step reveal d5">
       <div class="step-num">4</div>
       <h3>Support</h3>
-      <p>An optional monthly retainer keeps it tuned as your business changes — skip it anytime, nothing stops working if you do.</p>
+      <p>An optional monthly retainer keeps it monitored and tuned as connected platforms change — skip it, and keeping it running becomes your responsibility.</p>
     </div>
   </div>
 </section>
@@ -731,8 +778,8 @@
       <p>Built for your business specifically. No templates, no plug-and-play software that half-works.</p>
     </div>
     <div class="why-card reveal d6">
-      <span class="why-stat">Free</span>
-      <p>Founding clients get their first workflow built free in exchange for a testimonial — see our Workflows page for standard pricing after that.</p>
+      <span class="why-stat">Fixed</span>
+      <p>One flat price before we start — no hourly billing, no scope creep, no surprises on the invoice.</p>
     </div>
   </div>
 </section>
@@ -770,7 +817,7 @@
     <div class="contact-left">
       <span class="s-label reveal">006 / Get In Touch</span>
       <h2 class="reveal d1">Ready To Automate<br>The Busywork?</h2>
-      <p class="contact-sub reveal d2">We're currently setting up workflows free for founding service businesses in exchange for a testimonial. Reach out and let's talk about what's slipping through for you.</p>
+      <p class="contact-sub reveal d2">Reach out and let's talk about what's slipping through for you — we'll scope it and give you straightforward pricing.</p>
       <div class="c-links reveal d3">
         <a href="https://instagram.com/cmautomates" target="_blank" rel="noopener" class="c-link">
           <span class="c-link-icon">
@@ -783,6 +830,12 @@
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </span>
           cmautomation@gmail.com
+        </a>
+        <a href="tel:+16105040342" class="c-link">
+          <span class="c-link-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.93 3.42 2 2 0 0 1 3.89 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91"/></svg>
+          </span>
+          (610) 504-0342
         </a>
       </div>
     </div>
@@ -822,7 +875,7 @@
 <!-- FOOTER -->
 <footer>
   <a href="#home" class="nav-logo" style="text-decoration:none;">
-    <img src="logo-cmautomates-nav.png" alt="CM Automates" style="height:44px;">
+    <img src="logo-cmautomates-nav.png?v=2" alt="CM Automates" style="height:44px;">
   </a>
   <p class="footer-tagline">Built for service businesses across the US</p>
   <a href="https://instagram.com/cmautomates" target="_blank" rel="noopener" class="footer-ig">@cmautomates</a>
@@ -850,6 +903,42 @@
     });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navTabs = document.getElementById('navTabs');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navTabs.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navTabs.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      navTabs.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scrollspy — highlight the nav tab for the section in view
+  const navTabsBySection = {};
+  navTabs.querySelectorAll('.nav-tab[data-section]').forEach(tab => {
+    navTabsBySection[tab.dataset.section] = tab;
+  });
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const tab = navTabsBySection[entry.target.id];
+      if (!tab) return;
+      if (entry.isIntersecting) {
+        Object.values(navTabsBySection).forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  Object.keys(navTabsBySection).forEach(id => {
+    const section = document.getElementById(id);
+    if (section) spyObserver.observe(section);
+  });
 
   // 24/7 counter animation
   const counter = document.getElementById('counter247');
