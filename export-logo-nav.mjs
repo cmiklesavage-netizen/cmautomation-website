@@ -9,7 +9,8 @@ await new Promise(r => setTimeout(r, 1200));
 // Crop to just the logo content area (icon + CM + AUTOMATES text)
 await page.screenshot({
   path: './logo-cmautomates-nav.png',
-  clip: { x: 110, y: 430, width: 820, height: 255 }
+  clip: { x: 110, y: 430, width: 820, height: 255 },
+  omitBackground: true
 });
 await browser.close();
 console.log('Done — logo-cmautomates-nav.png saved (860x260)');
