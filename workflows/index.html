@@ -372,6 +372,10 @@
       box-shadow: 0 0 56px rgba(0,102,255,0.4);
     }
     .demo-play svg { width: 26px; height: 26px; fill: var(--blue-glow); margin-left: 4px; }
+    .demo-frame video {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
     .demo-label {
       position: relative; z-index: 1;
       font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
@@ -701,12 +705,10 @@
       </div>
     </div>
 
-    <!-- Replace .demo-frame contents with a <video> or embed <iframe> once the recording is ready -->
     <div class="demo-frame reveal d5">
-      <div class="demo-play">
-        <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-      </div>
-      <span class="demo-label">Demo coming soon</span>
+      <video controls preload="metadata" poster="/hours-billing-demo-poster.jpg">
+        <source src="/hours-billing-demo.mp4" type="video/mp4">
+      </video>
     </div>
 
   </div>
