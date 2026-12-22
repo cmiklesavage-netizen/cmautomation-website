@@ -811,7 +811,7 @@
     <span class="s-label reveal" style="display:inline-block;margin-bottom:14px;">Free Audit</span>
     <h2 class="reveal d1">Find Out How Many<br>Leads You're Losing</h2>
     <p class="audit-sub reveal d2">We'll take a look at your current setup and show you exactly where leads are slipping through — completely free, no strings attached.</p>
-    <a href="mailto:cmautomation@gmail.com?subject=Free%20Lead%20Audit%20Request" class="btn-audit reveal d3">
+    <a href="mailto:cmautomates@gmail.com?subject=Free%20Lead%20Audit%20Request" class="btn-audit reveal d3">
       Request Your Free Audit
       <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </a>
@@ -832,11 +832,11 @@
           </span>
           @cmautomates
         </a>
-        <a href="mailto:cmautomation@gmail.com" class="c-link">
+        <a href="mailto:cmautomates@gmail.com" class="c-link">
           <span class="c-link-icon">
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </span>
-          cmautomation@gmail.com
+          cmautomates@gmail.com
         </a>
         <a href="tel:+16105040342" class="c-link">
           <span class="c-link-icon">
@@ -846,31 +846,34 @@
         </a>
       </div>
     </div>
-    <form class="form reveal d2" id="contactForm">
+    <form class="form reveal d2" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="87610357-51c2-41a4-83f7-b13863ba597f">
+      <input type="hidden" name="subject" value="New Contact Form Message — CM Automates">
       <div class="form-row">
         <div class="f-field">
           <label>Name</label>
-          <input type="text" placeholder="Your name" required>
+          <input type="text" name="name" placeholder="Your name" required>
         </div>
         <div class="f-field">
           <label>Business</label>
-          <input type="text" placeholder="Business name" required>
+          <input type="text" name="business_name" placeholder="Business name" required>
         </div>
       </div>
       <div class="form-row">
         <div class="f-field">
           <label>Email</label>
-          <input type="email" placeholder="your@email.com" required>
+          <input type="email" name="email" placeholder="your@email.com" required>
         </div>
         <div class="f-field">
           <label>Phone</label>
-          <input type="tel" placeholder="(555) 000-0000">
+          <input type="tel" name="phone" placeholder="(555) 000-0000">
         </div>
       </div>
       <div class="f-field">
         <label>Message</label>
-        <textarea rows="4" placeholder="Tell us a bit about your business and what you're struggling with..."></textarea>
+        <textarea rows="4" name="message" placeholder="Tell us a bit about your business and what you're struggling with..."></textarea>
       </div>
+      <p class="form-error" id="contactError" style="display:none; color:#ff6b6b; font-size:0.85rem; margin:0;">Something went wrong — email us directly at <a href="mailto:cmautomates@gmail.com" style="color:#ff6b6b;">cmautomates@gmail.com</a>.</p>
       <button type="submit" class="btn-submit" id="submitBtn">
         Let's Talk
         <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -968,19 +971,46 @@
   // Contact form
   document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    const form = this;
     const btn = document.getElementById('submitBtn');
-    btn.innerHTML = 'Sent! We\'ll be in touch.';
-    btn.style.background = '#16a34a';
-    btn.style.boxShadow = '0 4px 22px rgba(22,163,74,0.45)';
+    const errorEl = document.getElementById('contactError');
+    const originalBtnHTML = btn.innerHTML;
+    errorEl.style.display = 'none';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.innerHTML = 'Let\'s Talk <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-      btn.style.background = '';
-      btn.style.boxShadow = '';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    }).then((response) => {
+      if (!response.ok) throw new Error('Request failed');
+      btn.innerHTML = 'Sent! We\'ll be in touch.';
+      btn.style.background = '#16a34a';
+      btn.style.boxShadow = '0 4px 22px rgba(22,163,74,0.45)';
+      setTimeout(() => {
+        btn.innerHTML = originalBtnHTML;
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+        btn.disabled = false;
+        form.reset();
+      }, 3500);
+    }).catch(() => {
+      errorEl.style.display = 'block';
       btn.disabled = false;
-      this.reset();
-    }, 3500);
+    });
   });
+</script>
+<script>
+(function () {
+  try {
+    var endpoint = "https://app.cmautomates.com/track/visit";
+    var payload = JSON.stringify({ path: location.pathname, referrer: document.referrer || "" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+    } else {
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true, mode: "cors" });
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>

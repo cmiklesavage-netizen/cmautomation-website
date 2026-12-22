@@ -88,7 +88,20 @@
 
     <h2>Contact</h2>
     <p>Questions about this policy can be sent to
-    <a href="mailto:cmiklesavage@gmail.com">cmiklesavage@gmail.com</a>.</p>
+    <a href="mailto:cmautomates@gmail.com">cmautomates@gmail.com</a>.</p>
   </div>
+<script>
+(function () {
+  try {
+    var endpoint = "https://app.cmautomates.com/track/visit";
+    var payload = JSON.stringify({ path: location.pathname, referrer: document.referrer || "" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+    } else {
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true, mode: "cors" });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

@@ -749,31 +749,34 @@
   <span class="s-label reveal">Request a Workflow</span>
   <h2 class="s-title reveal d1">Tell Us What You're Imagining</h2>
   <p class="request-sub reveal d2">Describe the workflow idea, and we'll follow up with a scope and a price.</p>
-  <form class="form reveal d3" id="requestForm">
+  <form class="form reveal d3" id="requestForm" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="87610357-51c2-41a4-83f7-b13863ba597f">
+    <input type="hidden" name="subject" value="New Workflow Request — CM Automates">
     <div class="form-row">
       <div class="f-field">
         <label>First Name</label>
-        <input type="text" placeholder="First name" required>
+        <input type="text" name="first_name" placeholder="First name" required>
       </div>
       <div class="f-field">
         <label>Last Name</label>
-        <input type="text" placeholder="Last name" required>
+        <input type="text" name="last_name" placeholder="Last name" required>
       </div>
     </div>
     <div class="form-row">
       <div class="f-field">
         <label>Email</label>
-        <input type="email" placeholder="your@email.com" required>
+        <input type="email" name="email" placeholder="your@email.com" required>
       </div>
       <div class="f-field">
         <label>Business Name</label>
-        <input type="text" placeholder="Business name (optional)">
+        <input type="text" name="business_name" placeholder="Business name (optional)">
       </div>
     </div>
     <div class="f-field">
       <label>Workflow Idea</label>
-      <textarea rows="5" placeholder="Tell us about the workflow you're imagining..." required></textarea>
+      <textarea rows="5" name="workflow_idea" placeholder="Tell us about the workflow you're imagining..." required></textarea>
     </div>
+    <p class="form-error" id="requestError" style="display:none; color:#ff6b6b; font-size:0.85rem; margin:0;">Something went wrong — email us directly at <a href="mailto:cmautomates@gmail.com" style="color:#ff6b6b;">cmautomates@gmail.com</a>.</p>
     <button type="submit" class="btn-submit" id="requestBtn">
       Send Request
       <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -852,19 +855,46 @@
   // Request a Workflow form
   document.getElementById('requestForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    const form = this;
     const btn = document.getElementById('requestBtn');
-    btn.innerHTML = 'Sent! We\'ll be in touch.';
-    btn.style.background = '#16a34a';
-    btn.style.boxShadow = '0 4px 22px rgba(22,163,74,0.45)';
+    const errorEl = document.getElementById('requestError');
+    const originalBtnHTML = btn.innerHTML;
+    errorEl.style.display = 'none';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.innerHTML = 'Send Request <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-      btn.style.background = '';
-      btn.style.boxShadow = '';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    }).then((response) => {
+      if (!response.ok) throw new Error('Request failed');
+      btn.innerHTML = 'Sent! We\'ll be in touch.';
+      btn.style.background = '#16a34a';
+      btn.style.boxShadow = '0 4px 22px rgba(22,163,74,0.45)';
+      setTimeout(() => {
+        btn.innerHTML = originalBtnHTML;
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+        btn.disabled = false;
+        form.reset();
+      }, 3500);
+    }).catch(() => {
+      errorEl.style.display = 'block';
       btn.disabled = false;
-      this.reset();
-    }, 3500);
+    });
   });
+</script>
+<script>
+(function () {
+  try {
+    var endpoint = "https://app.cmautomates.com/track/visit";
+    var payload = JSON.stringify({ path: location.pathname, referrer: document.referrer || "" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+    } else {
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true, mode: "cors" });
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
