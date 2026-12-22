@@ -93,7 +93,7 @@
 <script>
 (function () {
   try {
-    var endpoint = "https://app.cmautomates.com/track/visit";
+    var endpoint = "https://cm-automation-outreach-production.up.railway.app/track/visit";
     var payload = JSON.stringify({ path: location.pathname, referrer: document.referrer || "" });
     if (navigator.sendBeacon) {
       navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
